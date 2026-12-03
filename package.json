@@ -1,0 +1,27 @@
+{
+	"name": "jewelertemplate",
+	"private": true,
+	"version": "0.1.0",
+	"type": "module",
+	"description": "JewelerCloud storefront template. One SvelteKit build serves a store through the platform's public storefront API.",
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build && wrangler deploy --dry-run --outdir dist",
+		"preview": "vite build && wrangler dev",
+		"deploy": "vite build && wrangler deploy",
+		"sync:platform": "bash scripts/sync-to-platform.sh",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-cloudflare": "^7.2.6",
+		"@sveltejs/kit": "^2.50.2",
+		"@sveltejs/vite-plugin-svelte": "^6.2.4",
+		"@tailwindcss/vite": "^4.1.18",
+		"svelte": "^5.49.2",
+		"svelte-check": "^4.3.6",
+		"tailwindcss": "^4.1.18",
+		"typescript": "^5.9.3",
+		"vite": "^7.3.1",
+		"wrangler": "^4.170.0"
+	}
+}

@@ -1,0 +1,11 @@
+# Copy to .dev.vars (gitignored) and fill in. Read by `npm run dev` and `npm run preview`.
+# On the platform, JewelerCloud sets these per store at upload time, so they never live in the repo.
+
+# This store's id from JewelerCloud. Any id works with the mock API; use an ACTIVE store with a real local control app.
+STORE_ID=00000000-0000-4000-8000-000000000001
+# Storefront API origin: the mock on 8788, or a local JewelerCloud.
+API_ORIGIN=http://127.0.0.1:8788
+# "development" shows a banner and keeps search engines out. "production" (or unset) is the live behavior.
+STOREFRONT_ENV=development
+# Build label shown for debugging.
+STOREFRONT_RELEASE=local

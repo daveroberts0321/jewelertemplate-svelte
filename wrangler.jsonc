@@ -1,0 +1,17 @@
+// One store, one Worker.
+//  - `npm run build` bundles the SvelteKit output into dist/ (used by the platform's publish flow;
+//    jewelercloud uploads it per store through Workers for Platforms).
+//  - `npm run dev` / `npm run preview` read the store's bindings from `.dev.vars` (copy `.dev.vars.example`).
+//  - `npm run deploy` publishes it as a standalone Worker. Set `name` here, then pass the bindings
+//    with --var (see README). Store bindings are NOT in this file, so this repo can be public.
+// compatibility_date must match storefrontCompatibilityDate in jewelercloud's container_src/handler/deploy.go.
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "jewelertemplate-storefront",
+	"main": ".svelte-kit/cloudflare/_worker.js",
+	"compatibility_date": "2026-02-12",
+	"compatibility_flags": ["nodejs_compat"],
+	// Required by adapter-cloudflare. Store Workers are uploaded WITHOUT assets; that is safe
+	// because no page needs any (csr = false, CSS inlined).
+	"assets": { "binding": "ASSETS", "directory": ".svelte-kit/cloudflare" }
+}
